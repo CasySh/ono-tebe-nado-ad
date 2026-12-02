@@ -43,7 +43,6 @@
   object-fit: contain;
 }
 
-/* Адрес */
 .address {
   display: flex;
   flex-direction: column;
