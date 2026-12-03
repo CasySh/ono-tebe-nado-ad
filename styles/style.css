@@ -17,14 +17,9 @@
   padding-left: 20px; /* чтобы кружочки не прилипали к краю */
 }
 
-.header__links-list-item {
-  /* можно добавить, если нужно */
-}
-
 .header__link {
   text-decoration: none;
   font-size: 18px;
-  text-transform: uppercase;
 }
 
 .header__link_active {
@@ -49,7 +44,7 @@
   align-items: flex-start;
   font-style: normal;
   font-size: 18px;
-  line-height: 24.3px;
+  line-height: 1.35; /* Относительная единица */
 }
 
 .header__address {
@@ -68,34 +63,34 @@
 /* Обложка */
 .cover {
   position: relative;
-  min-height: 757px; /* Примерная высота из макета, можно уточнить */
+  min-height: 757px;
   background-image: url('../images/cover.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Раздвигает заголовок наверх, а описание вниз */
-  padding: 165px 50px 50px;
+  justify-content: space-between;
+  padding: 120px 50px 50px; /* Уменьшили верхний отступ */
 }
 
 /* Оверлей */
 .overlay {
   position: absolute;
-  inset: 0; /* Растягивает на весь родительский блок */
-  background-color: rgba(0, 0, 0, 0.6); /* Черный цвет с прозрачностью 60% */
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
   z-index: 1;
 }
 
 /* Заголовок */
 .cover__title {
   position: relative;
-  z-index: 2; /* Чтобы текст был поверх оверлея */
+  z-index: 2;
   font-size: 100px;
   font-weight: bold;
   line-height: 1.15;
   color: white;
   text-transform: uppercase;
-  letter-spacing: 30px; /* Межбуквенное расстояние */
+  letter-spacing: 15px; /* Уменьшили межбуквенное расстояние */
 }
 
 .aligned-text {
@@ -126,9 +121,9 @@
 .cover__description-text {
   color: white;
   font-size: 22px;
-  line-height: 28px;
+  line-height: 1.27; /* Относительная единица */
   text-transform: uppercase;
-  word-spacing: 18px; /* Увеличиваем расстояние между словами */
+  word-spacing: 10px; /* Уменьшили расстояние между словами */
 }
 
 /* Кнопка */
@@ -144,7 +139,7 @@
 
 /* Секция с карточками */
 .lots {
-  padding: 180px 50px; /* Отступы сверху/снизу и по бокам */
+  padding: 180px 50px;
 }
 
 .lots__heading {
@@ -155,21 +150,21 @@
 
 .lots__card-list {
   display: flex;
-  flex-wrap: wrap; /* Позволяет карточкам переноситься на новую строку */
-  gap: 25px; /* Расстояние между карточками */
-  list-style: none; /* Убираем маркеры списка */
+  flex-wrap: wrap;
+  gap: 25px;
+  list-style: none;
   margin-bottom: 30px;
 }
 
 .lots__card-list-item {
-  width: calc((100% - 50px) / 3); /* Ширина карточки: (100% ширины - 2 отступа по 25px) / 3 карточки */
-  min-height: 596px;
+  width: calc((100% - 50px) / 3);
+  /* Убрали min-height, теперь высота зависит от контента */
 }
 
 .card-link {
   display: block;
   height: 100%;
-  text-decoration: none; /* Убираем подчеркивание ссылки */
+  text-decoration: none;
 }
 
 .card {
@@ -177,7 +172,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Текст распределяется по высоте */
+  justify-content: space-between;
   padding: 48px 40px;
   background-size: cover;
   background-position: center;
@@ -203,14 +198,14 @@
   z-index: 2;
   font-size: 22px;
   text-transform: uppercase;
-  text-decoration: underline; /* Подчеркивание у заголовка карточки */
+  /* Убрали подчеркивание (text-decoration) */
 }
 
 .card__text {
   position: relative;
   z-index: 2;
-  font-size: 20px;
-  line-height: 24px;
+  font-size: 16px; /* Уменьшили размер */
+  line-height: 1.2; /* Относительная единица */
 }
 
 /* Ссылка "Посмотреть больше" */
@@ -222,14 +217,14 @@
 /* Секция Об аукционе */
 .about {
   display: grid;
-  grid-template-columns: 288px 1fr; /* Левая колонка равна ширине карточки, правая — всё остальное */
+  grid-template-columns: 288px 1fr;
   gap: 72px;
   padding: 0 50px 180px;
 }
 
 .about__column_logo {
   display: flex;
-  justify-content: center; /* Центрируем логотип в левой колонке */
+  justify-content: center;
 }
 
 .about__logo {
@@ -251,16 +246,16 @@
 .about__title {
   font-size: 40px;
   text-transform: uppercase;
-  margin-top: 100px;
-  margin-bottom: 100px;
+  margin-top: 60px; /* Уменьшили отступ сверху */
+  margin-bottom: 40px; /* Уменьшили отступ снизу */
 }
 
 .about__text {
   display: flex;
   flex-direction: column;
-  gap: 24px; /* Гибкий отступ между параграфами */
+  gap: 24px;
   font-size: 20px;
-  line-height: 24px;
+  line-height: 1.2; /* Относительная единица */
 }
 
 /* Подвал */
@@ -284,7 +279,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
+  gap: 24px; /* Увеличили отступ между ссылками */
 }
 
 .footer__menu-link {
