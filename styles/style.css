@@ -1,9 +1,16 @@
-/* Шапка */
+.header,
+.footer {
+  padding-left: 50px;
+  padding-right: 50px;
+  margin: 0 auto;
+}
+
 .header {
+  height: 293px;
   display: grid;
   grid-template-columns: 1fr min-content 1fr;
   align-items: center;
-  padding: 92px 50px 96px;
+  font-size: 18px;
 }
 
 .header__menu {
@@ -14,28 +21,43 @@
   display: flex;
   gap: 32px;
   list-style: circle;
-  padding-left: 20px; /* чтобы кружочки не прилипали к краю */
+  padding-left: 20px;
+}
+
+.header__links-list-item {
+  list-style: circle;
+}
+
+.header__links-list-item_no-bullit {
+  list-style: none;
+  padding-left: 0;
 }
 
 .header__link {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 18px;
+  text-transform: lowercase;
 }
 
 .header__link_active {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .header__logo {
   display: block;
   width: 148px;
-  height: 105px;
 }
 
 .header__logo-image {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+}
+
+.header__address {
+  justify-self: end;
+  width: 240px;
+  font-style: normal;
+  line-height: 1.35;
 }
 
 .address {
@@ -43,57 +65,49 @@
   flex-direction: column;
   align-items: flex-start;
   font-style: normal;
+  gap: 5px;
   font-size: 18px;
-  line-height: 1.35; /* Относительная единица */
+  line-height: 1.35;
 }
 
-.header__address {
-  justify-self: end;
-  max-width: 240px;
+.address a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.address__link {
-  text-decoration: none;
-}
-
-.address__text {
-  margin-top: 8px;
-}
-
-/* Обложка */
 .cover {
   position: relative;
-  min-height: 757px;
-  background-image: url('../images/cover.jpg');
+  height: 757px;
+  background-image: url(../images/cover.jpg);
   background-size: cover;
   background-position: center;
+  padding: 165px 50px 50px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 120px 50px 50px; /* Уменьшили верхний отступ */
 }
 
-/* Оверлей */
 .overlay {
   position: absolute;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.6);
-  z-index: 1;
+  z-index: 0;
 }
 
-/* Заголовок */
 .cover__title {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
   font-size: 100px;
-  font-weight: bold;
   line-height: 1.15;
-  color: white;
   text-transform: uppercase;
-  letter-spacing: 15px; /* Уменьшили межбуквенное расстояние */
+  letter-spacing: 0.3em;
 }
 
 .aligned-text {
+  position: relative;
   display: block;
 }
 
@@ -102,63 +116,83 @@
 }
 
 .aligned-text_center {
+  top: 20px;
+  left: 15px;
   text-align: center;
 }
 
 .aligned-text_right {
+  top: 39px;
+  left: 30px;
   text-align: right;
 }
 
-/* Описание и кнопка */
+.letter-spacing-extended {
+  letter-spacing: 0.6em;
+}
+
+.no-letter-spacing {
+  letter-spacing: 0;
+}
+
 .cover__description {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: end;
+  margin-top: 135px;
 }
 
 .cover__description-text {
-  color: white;
+  color: #fff;
   font-size: 22px;
-  line-height: 1.27; /* Относительная единица */
   text-transform: uppercase;
-  word-spacing: 10px; /* Уменьшили расстояние между словами */
+  word-spacing: 18px;
 }
 
-/* Кнопка */
 .bet-button {
-  border: 1px solid white;
-  background-color: transparent;
-  color: white;
+  position: relative;
+  top: 10px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
   font-size: 22px;
   text-transform: uppercase;
   padding: 12px 32px;
   cursor: pointer;
+  transition: background 0.3s;
 }
 
-/* Секция с карточками */
+.bet-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .lots {
-  padding: 180px 50px;
+  width: 1052px;
+  height: 723px;
+  margin: 180px auto 0 auto;
 }
 
 .lots__heading {
+  font-family: 'Raleway', sans-serif;
   font-size: 40px;
   text-transform: uppercase;
-  margin-bottom: 27px;
+  margin: 0 0 27px 40px;
 }
 
 .lots__card-list {
   display: flex;
-  flex-wrap: wrap;
   gap: 25px;
   list-style: none;
-  margin-bottom: 30px;
+  margin: 0 0 30px 0;
+  padding: 0;
 }
 
 .lots__card-list-item {
-  width: calc((100% - 50px) / 3);
-  /* Убрали min-height, теперь высота зависит от контента */
+  height: 596px;
+  width: 334px;
+  min-height: 596px;
 }
 
 .card-link {
@@ -173,58 +207,76 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 48px 40px;
+  padding: 50px 40px;
   background-size: cover;
   background-position: center;
-  color: white;
+  color: #fff;
 }
 
-/* Фоны карточек */
 .card_type_film {
-  background-image: url('../images/card-lot-01.jpg');
+  background-image: url(../images/card-lot-01.jpg);
 }
 
 .card_type_book {
-  background-image: url('../images/card-lot-02.jpg');
+  background-image: url(../images/card-lot-02.jpg);
 }
 
 .card_type_picture {
-  background-image: url('../images/card-lot-03.jpg');
+  background-image: url(../images/card-lot-03.jpg);
 }
 
-/* Текст внутри карточек */
 .card__title {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
   font-size: 22px;
   text-transform: uppercase;
-  /* Убрали подчеркивание (text-decoration) */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .card__text {
   position: relative;
-  z-index: 2;
-  font-size: 16px; /* Уменьшили размер */
-  line-height: 1.2; /* Относительная единица */
+  z-index: 1;
+  color: #fff;
+  font-size: 20px;
 }
 
-/* Ссылка "Посмотреть больше" */
 .lots__look-more-link {
+  display: inline-block;
+  margin-left: 40px;
   font-size: 20px;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Секция Об аукционе */
 .about {
+  width: 1052px;
+  height: 595px;
+  margin: 120px auto 0 auto;
   display: grid;
-  grid-template-columns: 288px 1fr;
-  gap: 72px;
-  padding: 0 50px 180px;
+  grid-template-columns: 334px 1fr;
+  gap: 25px;
 }
 
-.about__column_logo {
+.about__column {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+}
+
+.about__column:first-child {
+  display: flex;
+  justify-items: center;
+  align-items: start;
+  margin-top: 35px;
+}
+
+.about__column:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  justify-self: left;
 }
 
 .about__logo {
@@ -233,41 +285,50 @@
   align-items: center;
   width: 240px;
   height: 240px;
+  background-color: #000;
   border-radius: 50%;
-  background-color: black;
-  margin-top: 35px;
+  margin: 0 auto;
 }
 
 .about__logo-image {
-  width: 140px;
-  height: auto;
+  width: 148px;
 }
 
 .about__title {
+  font-family: 'Raleway', sans-serif;
   font-size: 40px;
   text-transform: uppercase;
-  margin-top: 60px; /* Уменьшили отступ сверху */
-  margin-bottom: 40px; /* Уменьшили отступ снизу */
+  margin-bottom: 100px;
 }
 
 .about__text {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 25px;
   font-size: 20px;
-  line-height: 1.2; /* Относительная единица */
+  line-height: 1.2;
 }
 
-/* Подвал */
+.about__text p {
+  margin: 0 0 25px 0;
+}
+
+.about__text p:last-child {
+  margin-bottom: 0;
+}
+
 .footer {
+  height: 180px;
   display: grid;
-  grid-template-columns: 1fr min-content 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   align-items: start;
-  padding: 0 50px 82px;
+  margin-top: 180px;
+  font-size: 18px;
 }
 
 .footer .address {
-  justify-self: start;
+  align-items: flex-start;
+  width: 240px;
 }
 
 .footer__menu {
@@ -275,27 +336,40 @@
 }
 
 .footer__menu-list {
-  list-style: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px; /* Увеличили отступ между ссылками */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.footer__menu-list-item {
+  margin-bottom: 5px;
 }
 
 .footer__menu-link {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 18px;
 }
 
 .footer__menu-link_active {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .footer__social-list {
-  justify-self: end;
-  list-style: none;
   display: flex;
   gap: 48px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-self: end;
+}
+
+.footer__social-link {
+  display: block;
 }
 
 .footer__social-icon {
